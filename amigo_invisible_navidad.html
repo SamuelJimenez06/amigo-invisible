@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Invisible Navideño · Sorteo Secreto</title>
+
+  <!-- Tipografías festivas y elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- JSZip para descarga opcional de todos los sobres juntos -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#143627',
+              dark: '#0b2218',
+              light: '#1d4d38',
+            },
+            christmas: {
+              red: '#b91c1c',
+              redDark: '#881313',
+              gold: '#d4af37',
+              goldLight: '#f3e5ab',
+              goldBright: '#f5d061',
+              cream: '#fdfbf7',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos base y atmósfera navideña acogedora de bosque invernal */
+    body {
+      background-color: #0d261b;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(245, 208, 97, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 82% 22%, rgba(220, 38, 38, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 60%, rgba(29, 77, 56, 0.55) 0%, transparent 65%),
+        linear-gradient(180deg, #081811 0%, #102e21 38%, #163d2c 75%, #0c2218 100%);
+      color: #143627;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Estrellas titilantes en el fondo nocturno */
+    .star-field {
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 8%, rgba(255, 250, 220, 0.85) 50%, transparent 100%),
+        radial-gradient(2px 2px at 28% 18%, rgba(245, 208, 97, 0.8) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 45% 6%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+        radial-gradient(2px 2px at 68% 14%, rgba(245, 208, 97, 0.85) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 84% 9%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 92% 24%, rgba(245, 208, 97, 0.7) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 7% 28%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
+    }
+
+    /* Tarjetas estilo pergamino navideño con cenefa de bastón de caramelo */
+    .festive-card {
+      position: relative;
+      background: linear-gradient(180deg, #fffdf8 0%, #fbf3e4 100%);
+      border: 2px solid #d4af37;
+      box-shadow:
+        0 18px 42px -6px rgba(4, 15, 10, 0.45),
+        0 0 0 4px rgba(20, 54, 39, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .festive-card::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 1.2rem;
+      border: 1.5px dashed rgba(185, 28, 28, 0.22);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Cenefa superior tipo bastón de caramelo navideño */
+    .candy-cane-strip {
+      height: 7px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #b91c1c 0px,
+        #b91c1c 10px,
+        #fdfbf7 10px,
+        #fdfbf7 18px,
+        #143627 18px,
+        #143627 28px,
+        #d4af37 28px,
+        #d4af37 34px
+      );
+    }
+
+    /* Balanceo suave para bolas y adornos colgantes */
+    .ornament-sway {
+      transform-origin: top center;
+      animation: ornamentSway 4.2s ease-in-out infinite;
+    }
+    .ornament-sway-delayed {
+      transform-origin: top center;
+      animation: ornamentSway 5s ease-in-out infinite 1.1s;
+    }
+
+    @keyframes ornamentSway {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+
+    /* Trineo de Papá Noel cruzando el cielo de la cabecera */
+    .santa-sleigh-glide {
+      animation: sleighGlide 26s linear infinite;
+    }
+
+    @keyframes sleighGlide {
+      0% { transform: translateX(-180px) translateY(6px) rotate(-2deg); opacity: 0; }
+      8% { opacity: 0.42; }
+      50% { transform: translateX(48vw) translateY(-8px) rotate(1deg); opacity: 0.48; }
+      92% { opacity: 0.42; }
+      100% { transform: translateX(108vw) translateY(4px) rotate(-2deg); opacity: 0; }
+    }
+
+    /* Guirnalda de luces navideñas con cable curvo */
+    .garland-wrapper {
+      position: relative;
+      width: 100%;
+      height: 36px;
+      overflow: hidden;
+    }
+
+    .christmas-lights {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      width: 100%;
+      height: 34px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .light-bulb {
+      width: 11px;
+      height: 16px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      margin-top: 8px;
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+
+    .light-bulb::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 2.5px;
+      width: 6px;
+      height: 5px;
+      background: #1e293b;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .light-bulb:nth-child(odd) {
+      margin-top: 13px;
+    }
+
+    .light-bulb:nth-child(4n+1) {
+      background: #ef4444;
+      box-shadow: 0 3px 14px rgba(239, 68, 68, 0.9);
+      animation-delay: 0s;
+    }
+    .light-bulb:nth-child(4n+2) {
+      background: #f5d061;
+      box-shadow: 0 3px 14px rgba(245, 208, 97, 0.9);
+      animation-delay: 0.6s;
+    }
+    .light-bulb:nth-child(4n+3) {
+      background: #22c55e;
+      box-shadow: 0 3px 14px rgba(34, 197, 94, 0.85);
+      animation-delay: 1.2s;
+    }
+    .light-bulb:nth-child(4n+4) {
+      background: #fb923c;
+      box-shadow: 0 3px 14px rgba(251, 146, 60, 0.85);
+      animation-delay: 1.8s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    /* Ecualizador animado para el Jazz Navideño */
+    .eq-bar {
+      width: 3px;
+      background-color: #f5d061;
+      border-radius: 9999px;
+      height: 5px;
+      transition: height 0.2s ease;
+    }
+
+    .eq-playing .eq-bar {
+      animation: eqPulse 0.9s ease-in-out infinite alternate;
+    }
+    .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+
+    @keyframes eqPulse {
+      0% { height: 4px; }
+      100% { height: 15px; }
+    }
+
+    .fade-slide-in {
+      animation: fadeSlideIn 0.35s ease-out forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative star-field">
+  <!-- Lienzo ambiental de nieve navideña -->
+  <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- Barra superior festiva con reproductor de Christmas Coffee Jazz -->
+  <div class="relative z-20 bg-forest-dark/95 border-b border-christmas-gold/40 px-4 py-2 backdrop-blur-xs">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs text-christmas-goldLight/90 font-medium truncate">
+        <span>✨</span>
+        <span class="truncate">Ambiente Navideño · Sorteo Secreto para WhatsApp</span>
+      </div>
+
+      <!-- Reproductor Integrado de Jazz Navideño (YouTube: Christmas Coffee Jazz) -->
+      <div class="flex items-center gap-2.5 bg-forest/90 border border-christmas-gold/50 rounded-full px-3 py-1.5 shadow-inner shrink-0">
+        <button
+          type="button"
+          id="jazz-toggle-btn"
+          aria-label="Reproducir o pausar Christmas Coffee Jazz"
+          title="Reproducir / Pausar Christmas Coffee Jazz (YouTube)"
+          class="flex items-center gap-2 text-xs font-bold text-christmas-cream hover:text-christmas-goldBright transition focus:outline-none"
+        >
+          <span id="jazz-play-icon" class="w-6 h-6 rounded-full bg-christmas-gold text-forest-dark flex items-center justify-center shadow-xs shrink-0">
+            <svg class="w-3.5 h-3.5 translate-x-[0.5px]" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+            </svg>
+          </span>
+          <span class="hidden sm:inline" id="jazz-status-label">Christmas Coffee Jazz</span>
+          <span class="sm:hidden" id="jazz-status-label-mobile">Jazz</span>
+        </button>
+
+        <!-- Ecualizador visual -->
+        <div id="jazz-equalizer" class="flex items-end gap-0.5 h-4 px-1" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+
+        <!-- Control de volumen -->
+        <div class="hidden md:flex items-center gap-1.5 pl-1 border-l border-christmas-gold/25">
+          <svg class="w-3.5 h-3.5 text-christmas-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M11 5L6 9H2v6h4l5 4V5z" />
+          </svg>
+          <input
+            type="range"
+            id="jazz-volume-slider"
+            min="0"
+            max="100"
+            value="55"
+            aria-label="Volumen de la música navideña"
+            class="w-16 h-1.5 bg-forest-dark rounded-lg appearance-none cursor-pointer accent-christmas-gold"
+          />
+        </div>
+
+        <!-- Enlace directo opcional a YouTube -->
+        <a
+          href="https://www.youtube.com/watch?v=0hJ-n7Q_7zI"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Abrir música en YouTube"
+          title="Abrir pista original en YouTube"
+          class="text-christmas-goldLight/75 hover:text-christmas-goldBright transition pl-0.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor oculto para el reproductor oficial de YouTube (0hJ-n7Q_7zI) -->
+  <div class="fixed -bottom-10 -right-10 w-1 h-1 opacity-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div id="yt-jazz-player-frame"></div>
+  </div>
+
+  <!-- Cabecera Principal con atmósfera invernal, bolas colgantes, trineo y ramas de pino -->
+  <header class="relative z-10 overflow-hidden bg-gradient-to-b from-[#07160f] via-forest-dark to-forest text-christmas-cream pt-0 pb-20 px-4 sm:px-6 shadow-2xl">
+    <!-- Guirnalda de luces navideñas colgantes -->
+    <div class="garland-wrapper max-w-6xl mx-auto mb-2" aria-hidden="true">
+      <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 36">
+        <path d="M0,4 Q150,24 300,6 T600,6 T900,6 T1200,4" fill="none" stroke="#091a12" stroke-width="3" />
+        <path d="M0,4 Q150,24 300,6 T600,6 T900,6 T1200,4" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1.2" />
+      </svg>
+      <div class="christmas-lights" id="lights-container"></div>
+    </div>
+
+    <!-- Trineo de Papá Noel y renos cruzando el cielo nocturno -->
+    <div class="santa-sleigh-glide absolute top-11 left-0 pointer-events-none text-christmas-goldLight" aria-hidden="true">
+      <svg class="w-40 sm:w-52 h-12" viewBox="0 0 260 55" fill="currentColor">
+        <path d="M225,28 c3,-4 8,-4 10,0 l4,-7 l2,1 l-2,6 l4,-4 l1,2 l-5,5 c2,3 1,8 -2,10 l1,9 h-3 l-1,-7 l-4,0 l-1,7 h-3 l1,-8 c-3,-2 -4,-7 -1,-11 z" />
+        <path d="M188,30 c3,-4 8,-4 10,0 l4,-7 l2,1 l-2,6 l4,-4 l1,2 l-5,5 c2,3 1,8 -2,10 l1,9 h-3 l-1,-7 l-4,0 l-1,7 h-3 l1,-8 c-3,-2 -4,-7 -1,-11 z" />
+        <path d="M135,34 Q165,38 190,32 Q210,36 227,30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" />
+        <path d="M85,44 Q115,48 142,40 Q147,38 145,35 Q142,33 139,37 Q115,43 85,40 Z" />
+        <path d="M92,38 L95,24 Q108,28 122,28 L134,22 L138,36 Z" />
+        <circle cx="104" cy="21" r="7" />
+        <circle cx="118" cy="17" r="4.5" />
+        <path d="M114,14 L119,7 L123,14 Z" />
+      </svg>
+    </div>
+
+    <!-- Ramas de pino exuberantes y bolas de Navidad colgantes (Izquierda) -->
+    <div class="absolute top-0 left-0 pointer-events-none select-none" aria-hidden="true">
+      <svg class="w-36 sm:w-56 h-44 sm:h-56" viewBox="0 0 220 220" fill="none">
+        <path d="M-10,0 Q65,12 125,48" stroke="#0b291b" stroke-width="10" stroke-linecap="round" />
+        <path d="M-10,0 Q65,12 125,48" stroke="#1f5c40" stroke-width="5" stroke-linecap="round" />
+        <path d="M0,18 Q48,45 88,88" stroke="#143d2b" stroke-width="8" stroke-linecap="round" />
+        <path d="M20,8 L32,24 M38,12 L48,30 M58,18 L66,38 M78,26 L84,46 M96,35 L100,54 M15,28 L34,36 M32,44 L52,52 M50,60 L70,66" stroke="#2d7a56" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="46" cy="24" r="5" fill="#dc2626" />
+        <circle cx="55" cy="29" r="4.5" fill="#b91c1c" />
+        <circle cx="48" cy="33" r="4.5" fill="#ef4444" />
+        <g class="ornament-sway">
+          <line x1="82" y1="34" x2="82" y2="96" stroke="#f5d061" stroke-width="1.8" />
+          <rect x="76" y="94" width="12" height="7" rx="2" fill="#d4af37" />
+          <circle cx="82" cy="122" r="22" fill="url(#redBauble)" stroke="#f5d061" stroke-width="1.5" />
+          <path d="M62,122 Q82,130 102,122" stroke="#f5d061" stroke-width="2" stroke-dasharray="3 3" />
+          <ellipse cx="75" cy="113" rx="5" ry="3" transform="rotate(-30 75 113)" fill="rgba(255,255,255,0.45)" />
+        </g>
+        <g class="ornament-sway-delayed hidden sm:block">
+          <line x1="122" y1="48" x2="122" y2="88" stroke="#f5d061" stroke-width="1.5" />
+          <rect x="117" y="86" width="10" height="6" rx="1.5" fill="#b91c1c" />
+          <circle cx="122" cy="107" r="15" fill="url(#goldBauble)" stroke="#fff3c4" stroke-width="1.2" />
+          <ellipse cx="117" cy="101" rx="3.5" ry="2" transform="rotate(-30 117 101)" fill="rgba(255,255,255,0.55)" />
+        </g>
+        <defs>
+          <radialGradient id="redBauble" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#f87171" />
+            <stop offset="45%" stop-color="#dc2626" />
+            <stop offset="100%" stop-color="#7f1d1d" />
+          </radialGradient>
+          <radialGradient id="goldBauble" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="50%" stop-color="#eab308" />
+            <stop offset="100%" stop-color="#854d0e" />
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Ramas de pino exuberantes y bolas de Navidad colgantes (Derecha) -->
+    <div class="absolute top-0 right-0 pointer-events-none select-none scale-x-[-1]" aria-hidden="true">
+      <svg class="w-36 sm:w-56 h-44 sm:h-56" viewBox="0 0 220 220" fill="none">
+        <path d="M-10,0 Q65,12 125,48" stroke="#0b291b" stroke-width="10" stroke-linecap="round" />
+        <path d="M-10,0 Q65,12 125,48" stroke="#1f5c40" stroke-width="5" stroke-linecap="round" />
+        <path d="M0,18 Q48,45 88,88" stroke="#143d2b" stroke-width="8" stroke-linecap="round" />
+        <path d="M20,8 L32,24 M38,12 L48,30 M58,18 L66,38 M78,26 L84,46 M96,35 L100,54 M15,28 L34,36 M32,44 L52,52 M50,60 L70,66" stroke="#2d7a56" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="46" cy="24" r="5" fill="#dc2626" />
+        <circle cx="55" cy="29" r="4.5" fill="#b91c1c" />
+        <circle cx="48" cy="33" r="4.5" fill="#ef4444" />
+        <g class="ornament-sway-delayed">
+          <line x1="82" y1="34" x2="82" y2="96" stroke="#f5d061" stroke-width="1.8" />
+          <rect x="76" y="94" width="12" height="7" rx="2" fill="#d4af37" />
+          <circle cx="82" cy="122" r="22" fill="url(#redBauble)" stroke="#f5d061" stroke-width="1.5" />
+          <path d="M62,122 Q82,130 102,122" stroke="#f5d061" stroke-width="2" stroke-dasharray="3 3" />
+          <ellipse cx="75" cy="113" rx="5" ry="3" transform="rotate(-30 75 113)" fill="rgba(255,255,255,0.45)" />
+        </g>
+        <g class="ornament-sway hidden sm:block">
+          <line x1="122" y1="48" x2="122" y2="88" stroke="#f5d061" stroke-width="1.5" />
+          <rect x="117" y="86" width="10" height="6" rx="1.5" fill="#b91c1c" />
+          <circle cx="122" cy="107" r="15" fill="url(#goldBauble)" stroke="#fff3c4" stroke-width="1.2" />
+          <ellipse cx="117" cy="101" rx="3.5" ry="2" transform="rotate(-30 117 101)" fill="rgba(255,255,255,0.55)" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="max-w-3xl mx-auto text-center relative z-10 pt-2">
+      <!-- Cinta / Emblema navideño -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-christmas-redDark via-christmas-red to-christmas-redDark border-2 border-christmas-gold text-christmas-goldLight text-xs sm:text-sm font-bold mb-4 shadow-lg">
+        <span>🎄</span>
+        <span>Sorteo 100% Secreto · Edición Navidad</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.55)]">
+        Amigo Invisible <span class="text-christmas-goldBright italic">Navideño</span>
+      </h1>
+
+      <p class="mt-3 text-sm sm:text-base text-christmas-cream/95 max-w-xl mx-auto leading-relaxed">
+        Prepara la magia del intercambio: realiza el sorteo cifrado y envía por WhatsApp un <strong>sobre digital lacrado</strong> a cada persona sin enterarte jamás de quién regala a quién.
+      </p>
+
+      <!-- Indicador de Pasos -->
+      <div class="mt-7 inline-flex items-center bg-forest-dark/90 p-1.5 rounded-2xl border-2 border-christmas-gold/60 shadow-xl">
+        <div id="step-badge-1" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-christmas-gold text-forest-dark shadow-sm transition-all">
+          <span class="w-5 h-5 rounded-full bg-forest-dark text-christmas-gold flex items-center justify-center text-xs font-bold">1</span>
+          <span>Configurar Grupo</span>
+        </div>
+        <div class="px-2 text-christmas-gold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+        <div id="step-badge-2" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-christmas-cream/75 transition-all">
+          <span class="w-5 h-5 rounded-full bg-white/15 text-christmas-cream flex items-center justify-center text-xs font-bold">2</span>
+          <span>Enviar por WhatsApp</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acumulación de nieve en el borde inferior de la cabecera -->
+    <svg class="absolute bottom-0 left-0 w-full h-7 text-[#102e21] pointer-events-none" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,28 Q180,4 360,26 T720,24 T1080,28 T1440,18 L1440,48 L0,48 Z" fill="rgba(255,255,255,0.14)" />
+      <path d="M0,36 Q240,16 480,34 T960,30 T1440,34 L1440,48 L0,48 Z" fill="currentColor" />
+    </svg>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 -mt-8 pb-12">
+
+    <!-- ========================================================= -->
+    <!-- PASO 1: CONFIGURACIÓN DEL SORTEO                          -->
+    <!-- ========================================================= -->
+    <section id="step-1-view" class="space-y-6 fade-slide-in">
+
+      <!-- Tarjeta 1: Detalles del Evento (Opcional) -->
+      <div class="festive-card rounded-3xl overflow-hidden">
+        <div class="candy-cane-strip"></div>
+        <div class="p-5 sm:p-7 relative">
+          <div class="absolute top-3 right-4 text-xl sm:text-2xl select-none pointer-events-none opacity-85" aria-hidden="true">🎄</div>
+
+          <div class="flex items-center gap-3 mb-5 pr-8">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-forest to-forest-light text-christmas-goldBright flex items-center justify-center shrink-0 shadow-md border border-christmas-gold/60">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest">Detalles del Intercambio</h2>
+              <p class="text-xs sm:text-sm text-forest/70">Campos opcionales que aparecerán dentro del sobre de cada persona</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="event-name" class="block text-xs font-semibold uppercase tracking-wider text-forest/80 mb-1.5">
+                Nombre del evento
+              </label>
+              <input
+                type="text"
+                id="event-name"
+                placeholder="Ej. Cena de Navidad Familia Pérez"
+                class="w-full px-4 py-3 rounded-xl bg-christmas-cream border border-forest/15 text-forest placeholder-forest/40 focus:outline-none focus:ring-2 focus:ring-christmas-gold focus:border-christmas-gold transition"
+              />
+            </div>
+
+            <div>
+              <label for="event-budget" class="block text-xs font-semibold uppercase tracking-wider text-forest/80 mb-1.5">
+                Presupuesto orientativo
+              </label>
+              <input
+                type="text"
+                id="event-budget"
+                placeholder="Ej. 20 € · Detalle hecho a mano"
+                class="w-full px-4 py-3 rounded-xl bg-christmas-cream border border-forest/15 text-forest placeholder-forest/40 focus:outline-none focus:ring-2 focus:ring-christmas-gold focus:border-christmas-gold transition"
+              />
+            </div>
+
+            <div>
+              <label for="event-date" class="block text-xs font-semibold uppercase tracking-wider text-forest/80 mb-1.5">
+                Fecha de entrega
+              </label>
+              <input
+                type="date"
+                id="event-date"
+                class="w-full px-4 py-3 rounded-xl bg-christmas-cream border border-forest/15 text-forest focus:outline-none focus:ring-2 focus:ring-christmas-gold focus:border-christmas-gold transition"
+              />
+            </div>
+
+            <div>
+              <label for="event-notes" class="block text-xs font-semibold uppercase tracking-wider text-forest/80 mb-1.5">
+                Reglas o notas adicionales
+              </label>
+              <input
+                type="text"
+                id="event-notes"
+                placeholder="Ej. Regalo con envoltorio sorpresa"
+                class="w-full px-4 py-3 rounded-xl bg-christmas-cream border border-forest/15 text-forest placeholder-forest/40 focus:outline-none focus:ring-2 focus:ring-christmas-gold focus:border-christmas-gold transition"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Gestión de Participantes -->
+      <div class="festive-card rounded-3xl overflow-hidden">
+        <div class="candy-cane-strip"></div>
+        <div class="p-5 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-christmas-red to-christmas-redDark text-christmas-goldLight flex items-center justify-center shrink-0 shadow-md border border-christmas-gold/60">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest">Participantes</h2>
+                <p class="text-xs sm:text-sm text-forest/70">Añade al menos 3 personas al sorteo</p>
+              </div>
+            </div>
+
+            <span id="participant-count-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-forest/10 text-forest border border-forest/15">
+              0 participantes
+            </span>
+          </div>
+
+          <!-- Añadir participante uno a uno -->
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="text"
+              id="single-name-input"
+              placeholder="Escribe el nombre de un participante..."
+              autocomplete="off"
+              class="flex-1 px-4 py-3.5 rounded-xl bg-christmas-cream border border-forest/15 text-forest placeholder-forest/45 focus:outline-none focus:ring-2 focus:ring-christmas-gold focus:border-christmas-gold transition"
+            />
+            <button
+              type="button"
+              id="add-single-btn"
+              class="px-6 py-3.5 rounded-xl bg-forest hover:bg-forest-light active:scale-[0.99] text-white font-semibold shadow-sm transition flex items-center justify-center gap-2 shrink-0"
+            >
+              <svg class="w-5 h-5 text-christmas-gold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Añadir</span>
+            </button>
+          </div>
+
+          <!-- Botón desplegable para pegar lista masiva -->
+          <div class="mt-3 flex items-center justify-between">
+            <button
+              type="button"
+              id="bulk-toggle-btn"
+              class="text-xs sm:text-sm font-semibold text-forest/75 hover:text-christmas-red flex items-center gap-1.5 py-1 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Pegar varios nombres a la vez</span>
+            </button>
+
+            <button
+              type="button"
+              id="clear-all-participants-btn"
+              class="hidden text-xs font-semibold text-christmas-red/80 hover:text-christmas-red py-1 transition"
+            >
+              Vaciar lista
+            </button>
+          </div>
+
+          <!-- Panel de pegado masivo -->
+          <div id="bulk-panel" class="hidden mt-3 p-4 rounded-2xl bg-christmas-cream border border-christmas-gold/40">
+            <label for="bulk-names-textarea" class="block text-xs font-semibold text-forest/80 mb-2">
+              Pega los nombres separados por líneas o comas (ej. desde un grupo de WhatsApp):
+            </label>
+            <textarea
+              id="bulk-names-textarea"
+              rows="3"
+              placeholder="Ana&#10;Carlos&#10;Lucía, Marcos, Elena"
+              class="w-full p-3 rounded-xl bg-white border border-forest/15 text-sm text-forest placeholder-forest/40 focus:outline-none focus:ring-2 focus:ring-christmas-gold"
+            ></textarea>
+            <div class="mt-2.5 flex justify-end gap-2">
+              <button
+                type="button"
+                id="cancel-bulk-btn"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold text-forest/70 hover:bg-forest/5 transition"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                id="add-bulk-btn"
+                class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-light transition"
+              >
+                Importar nombres
+              </button>
+            </div>
+          </div>
+
+          <!-- Lista visual de participantes añadidos -->
+          <div id="participants-list-container" class="mt-5">
+            <!-- Estado vacío ilustrado navideño -->
+            <div id="empty-participants-state" class="text-center py-8 px-4 rounded-2xl border-2 border-dashed border-christmas-gold/60 bg-gradient-to-b from-christmas-cream to-[#f4ead5]">
+              <div class="flex items-center justify-center gap-3 text-3xl mb-2.5 select-none" aria-hidden="true">
+                <span>🎁</span>
+                <span>🎄</span>
+                <span>⛄</span>
+              </div>
+              <p class="font-serif text-base font-bold text-forest">¡El trineo aún está esperando nombres!</p>
+              <p class="text-xs text-forest/65 mt-1 max-w-sm mx-auto">Escribe arriba los nombres de quienes participarán en el Amigo Invisible para preparar sus sobres lacrados.</p>
+            </div>
+
+            <!-- Grid de etiquetas de participantes -->
+            <div id="participants-chips" class="hidden flex flex-wrap gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3: Exclusiones (Desplegable Opcional) -->
+      <div class="festive-card rounded-3xl overflow-hidden">
+        <div class="candy-cane-strip"></div>
+        <button
+          type="button"
+          id="toggle-exclusions-btn"
+          aria-expanded="false"
+          class="w-full p-5 sm:px-7 sm:py-5 flex items-center justify-between text-left hover:bg-christmas-cream/60 transition"
+        >
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-christmas-gold/25 border border-christmas-gold/50 text-forest flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-forest">Reglas y Exclusiones</h2>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-forest/10 text-forest/75">Opcional</span>
+                <span id="exclusions-count-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full bg-christmas-red text-white">0</span>
+              </div>
+              <p class="text-xs sm:text-sm text-forest/70">Evita regalos mutuos o que parejas se regalen entre sí</p>
+            </div>
+          </div>
+
+          <svg id="exclusions-chevron" class="w-5 h-5 text-forest/60 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="exclusions-panel" class="hidden px-5 pb-6 sm:px-7 border-t border-forest/10 pt-5 bg-christmas-cream/50">
+          <!-- Regla anti-regalos mutuos -->
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-forest/15 mb-4 cursor-pointer select-none shadow-2xs">
+            <input type="checkbox" id="no-mutual-checkbox" checked class="mt-0.5 w-4 h-4 rounded text-forest focus:ring-christmas-gold" />
+            <div>
+              <span class="text-xs sm:text-sm font-bold text-forest block">Evitar regalos mutuos (A ↔ B)</span>
+              <span class="text-xs text-forest/70">Impide que dos personas se regalen entre sí al mismo tiempo para mantener la intriga.</span>
+            </div>
+          </label>
+
+          <p class="text-xs text-forest/75 mb-3">
+            También puedes impedir parejas o personas concretas (ej. parejas que ya se regalan aparte):
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+            <div class="sm:col-span-4">
+              <label for="exclusion-giver" class="block text-xs font-semibold text-forest/80 mb-1">Quien regala</label>
+              <select id="exclusion-giver" class="w-full px-3.5 py-3 rounded-xl bg-white border border-forest/15 text-sm text-forest focus:outline-none focus:ring-2 focus:ring-christmas-gold">
+                <option value="">Selecciona...</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-4">
+              <label for="exclusion-receiver" class="block text-xs font-semibold text-forest/80 mb-1">No puede regalar a</label>
+              <select id="exclusion-receiver" class="w-full px-3.5 py-3 rounded-xl bg-white border border-forest/15 text-sm text-forest focus:outline-none focus:ring-2 focus:ring-christmas-gold">
+                <option value="">Selecciona...</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-4 flex flex-col gap-2">
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-forest/80 cursor-pointer select-none">
+                <input type="checkbox" id="exclusion-mutual" checked class="w-4 h-4 rounded text-forest focus:ring-christmas-gold" />
+                <span>Exclusión mutua (ambos sentidos)</span>
+              </label>
+              <button
+                type="button"
+                id="add-exclusion-btn"
+                class="w-full py-3 px-4 rounded-xl bg-forest text-white text-xs sm:text-sm font-semibold hover:bg-forest-light transition"
+              >
+                Añadir restricción
+              </button>
+            </div>
+          </div>
+
+          <div id="exclusions-list" class="mt-4 space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 4: Transferir configuración PC <-> Móvil (Opcional) -->
+      <div class="festive-card rounded-3xl overflow-hidden">
+        <div class="candy-cane-strip"></div>
+        <button
+          type="button"
+          id="toggle-transfer-btn"
+          aria-expanded="false"
+          class="w-full p-5 sm:px-7 sm:py-5 flex items-center justify-between text-left hover:bg-christmas-cream/60 transition"
+        >
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-forest/10 border border-forest/15 text-forest flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-forest">Pasar grupo entre PC y Móvil</h2>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-forest/10 text-forest/75">Opcional</span>
+              </div>
+              <p class="text-xs sm:text-sm text-forest/70">Prepara la lista en el ordenador y realiza el sorteo en el teléfono</p>
+            </div>
+          </div>
+
+          <svg id="transfer-chevron" class="w-5 h-5 text-forest/60 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="transfer-panel" class="hidden px-5 pb-6 sm:px-7 border-t border-forest/10 pt-5 bg-christmas-cream/50 space-y-4">
+          <div class="p-4 rounded-2xl bg-white border border-forest/15">
+            <p class="text-xs font-bold text-forest mb-1">1. Exportar este grupo (solo nombres y reglas, sin sorteo)</p>
+            <p class="text-xs text-forest/70 mb-3">Copia un código corto o enlace directo para abrir esta misma lista en tu móvil y sortear allí.</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button
+                type="button"
+                id="copy-group-code-btn"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-light transition flex items-center justify-center gap-1.5"
+              >
+                <svg class="w-4 h-4 text-christmas-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+                <span>Copiar código del grupo</span>
+              </button>
+              <button
+                type="button"
+                id="copy-group-link-btn"
+                class="flex-1 py-2.5 px-4 rounded-xl border border-forest/20 bg-christmas-cream text-forest text-xs font-semibold hover:bg-christmas-gold/20 transition flex items-center justify-center gap-1.5"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                </svg>
+                <span>Copiar enlace directo</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-forest/15">
+            <label for="import-group-code-input" class="block text-xs font-bold text-forest mb-1">2. Cargar código recibido desde otro dispositivo</label>
+            <div class="flex flex-col sm:flex-row gap-2 mt-2">
+              <input
+                type="text"
+                id="import-group-code-input"
+                placeholder="Pega aquí el código del grupo..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-christmas-cream border border-forest/15 text-xs text-forest placeholder-forest/40 focus:outline-none focus:ring-2 focus:ring-christmas-gold"
+              />
+              <button
+                type="button"
+                id="import-group-code-btn"
+                class="py-2.5 px-4 rounded-xl bg-christmas-gold text-forest-dark text-xs font-bold hover:brightness-105 transition shrink-0"
+              >
+                Cargar grupo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón Principal: Realizar Sorteo Secreto con lazo dorado de regalo -->
+      <div class="pt-4 relative">
+        <div class="flex justify-center -mb-2.5 relative z-10 pointer-events-none select-none" aria-hidden="true">
+          <svg class="w-20 h-9 drop-shadow-md" viewBox="0 0 120 50" fill="none">
+            <path d="M60,34 C42,10 14,12 18,28 C21,40 46,38 60,34 Z" fill="#f5d061" stroke="#92400e" stroke-width="2" />
+            <path d="M60,34 C78,10 106,12 102,28 C99,40 74,38 60,34 Z" fill="#f5d061" stroke="#92400e" stroke-width="2" />
+            <circle cx="60" cy="34" r="8" fill="#d4af37" stroke="#92400e" stroke-width="2" />
+          </svg>
+        </div>
+
+        <button
+          type="button"
+          id="perform-draw-btn"
+          class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-christmas-red via-red-700 to-christmas-redDark hover:from-red-700 hover:to-red-900 text-white font-serif text-lg sm:text-xl font-bold shadow-[0_14px_30px_rgba(185,28,28,0.45)] border-2 border-christmas-gold active:scale-[0.99] transition flex items-center justify-center gap-3"
+        >
+          <span class="text-xl" aria-hidden="true">🎁</span>
+          <span>Realizar Sorteo Secreto</span>
+          <span class="text-xl" aria-hidden="true">✨</span>
+        </button>
+        <p class="text-center text-xs text-christmas-goldLight/85 mt-3">
+          Los emparejamientos se cifrarán al instante y nunca se mostrarán en esta pantalla · Tu lista se guarda automáticamente.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PASO 2: RESULTADOS SECRETOS Y DESCARGA PARA WHATSAPP      -->
+    <!-- ========================================================= -->
+    <section id="step-2-view" class="hidden space-y-6 fade-slide-in">
+
+      <!-- Banner de Sorteo Completado en Secreto -->
+      <div class="festive-card rounded-3xl overflow-hidden border-2 border-christmas-gold">
+        <div class="candy-cane-strip"></div>
+        <div class="p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-forest/10">
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-forest text-christmas-gold flex items-center justify-center shrink-0 shadow-md border border-christmas-gold/50">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">¡Sorteo Secreto Listo! 🎄</h2>
+                <p class="text-xs sm:text-sm text-forest/75 mt-1">
+                  Los resultados están cifrados. Envía o descarga el sobre de cada persona por WhatsApp.
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="reset-draw-btn"
+              class="self-start sm:self-center px-4 py-2.5 rounded-xl border border-forest/20 hover:bg-christmas-cream text-forest text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shrink-0"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Nuevo sorteo</span>
+            </button>
+          </div>
+
+          <!-- Vista previa segura de un sobre ficticio + Barra de progreso -->
+          <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-christmas-cream p-4 rounded-2xl border border-forest/15">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between text-xs font-bold text-forest mb-1.5">
+                <span>Progreso de envíos</span>
+                <span id="sent-progress-text">0 de 0 enviados</span>
+              </div>
+              <div class="w-full h-2.5 bg-forest/10 rounded-full overflow-hidden">
+                <div id="sent-progress-bar" class="h-full bg-gradient-to-r from-forest to-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                id="preview-sample-btn"
+                class="px-3.5 py-2.5 rounded-xl border border-christmas-gold bg-white hover:bg-christmas-gold/15 text-forest text-xs font-bold transition flex items-center gap-1.5"
+              >
+                <svg class="w-4 h-4 text-christmas-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <span>Probar sobre de ejemplo</span>
+              </button>
+
+              <button
+                type="button"
+                id="download-all-zip-btn"
+                class="px-4 py-2.5 rounded-xl bg-forest hover:bg-forest-light text-white text-xs font-semibold shadow-sm transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4 text-christmas-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Descargar todos (.ZIP)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buscador y filtro rápido de envíos -->
+      <div class="festive-card rounded-3xl overflow-hidden">
+        <div class="candy-cane-strip"></div>
+        <div class="p-4 sm:p-5 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-forest/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              type="text"
+              id="search-participant-input"
+              placeholder="Buscar participante por nombre..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-christmas-cream border border-forest/15 text-xs sm:text-sm text-forest placeholder-forest/45 focus:outline-none focus:ring-2 focus:ring-christmas-gold"
+            />
+          </div>
+
+          <div class="inline-flex rounded-xl bg-christmas-cream p-1 border border-forest/15 shrink-0 self-start sm:self-auto" role="group">
+            <button type="button" data-filter="all" class="filter-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-forest text-white transition">Todos</button>
+            <button type="button" data-filter="pending" class="filter-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-forest/75 hover:text-forest transition">Pendientes</button>
+            <button type="button" data-filter="sent" class="filter-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-forest/75 hover:text-forest transition">Enviados</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Tarjetas Individuales para WhatsApp -->
+      <div id="results-list" class="space-y-3.5"></div>
+
+      <!-- Guía rápida de envío por WhatsApp -->
+      <div class="bg-forest-dark/95 text-christmas-cream rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-christmas-gold/60">
+        <h3 class="font-serif text-lg font-bold text-christmas-goldBright flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>¿Cómo enviarlo por WhatsApp?</span>
+        </h3>
+        <ol class="mt-3 space-y-2 text-xs sm:text-sm text-christmas-cream/90 list-decimal list-inside">
+          <li><strong>Desde el móvil:</strong> Pulsa <strong>"Enviar por WhatsApp a [Nombre]"</strong> y elige su chat; el archivo y el mensaje se adjuntan solos.</li>
+          <li><strong>Desde ordenador:</strong> Descarga el archivo HTML, copia el mensaje de WhatsApp y adjúntalo como <em>Documento</em> en su chat.</li>
+          <li><strong>Nota para usuarios de iPhone:</strong> Si al abrir el archivo en WhatsApp no responde el botón, solo tienen que pulsar <em>Compartir &gt; Abrir en Safari</em>.</li>
+        </ol>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Paisaje invernal ilustrado de bosque de abetos nevados, cabaña iluminada y nieve -->
+  <div class="relative z-10 w-full overflow-hidden pointer-events-none select-none mt-auto" aria-hidden="true">
+    <svg class="w-full h-24 sm:h-36 block" viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <path d="M0,105 Q280,55 560,98 T1120,88 T1440,102 L1440,160 L0,160 Z" fill="#174430" />
+      <g fill="#0b2419">
+        <polygon points="90,115 112,62 134,115" />
+        <polygon points="84,132 112,84 140,132" />
+        <polygon points="210,110 238,44 266,110" />
+        <polygon points="202,132 238,70 274,132" />
+        <polygon points="1160,112 1185,52 1210,112" />
+        <polygon points="1152,134 1185,78 1218,134" />
+        <polygon points="1310,116 1335,58 1360,116" />
+        <polygon points="1302,136 1335,82 1368,136" />
+      </g>
+      <g transform="translate(680, 66)">
+        <rect x="14" y="24" width="52" height="34" rx="2" fill="#3b1d14" />
+        <polygon points="6,26 40,2 74,26" fill="#7f1d1d" stroke="#fdfbf7" stroke-width="3" />
+        <rect x="22" y="34" width="12" height="12" rx="1.5" fill="#fde047" />
+        <rect x="46" y="34" width="12" height="12" rx="1.5" fill="#fde047" />
+        <rect x="35" y="42" width="10" height="16" fill="#1e0d08" />
+        <rect x="52" y="6" width="8" height="14" fill="#572b1e" />
+      </g>
+      <path d="M0,132 Q360,108 720,130 T1440,122 L1440,160 L0,160 Z" fill="#f3ead8" />
+      <path d="M0,142 Q420,126 840,142 T1440,136 L1440,160 L0,160 Z" fill="#fdfbf7" />
+    </svg>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="relative z-10 text-center py-5 px-4 text-xs text-forest/80 bg-[#fdfbf7] border-t border-christmas-gold/40">
+    <p class="font-medium">Hecho con espíritu navideño 🎄🎅🎁 · Privacidad total: todo el sorteo ocurre localmente en tu navegador.</p>
+  </footer>
+
+  <!-- Modal de Vista Previa del Sobre de Ejemplo -->
+  <div id="sample-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#fdfbf7] border-2 border-christmas-gold rounded-3xl max-w-md w-full overflow-hidden shadow-2xl relative fade-slide-in">
+      <div class="candy-cane-strip"></div>
+      <div class="bg-gradient-to-br from-forest-dark to-forest text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">👁️</span>
+          <span class="font-serif font-bold text-base">Vista previa · Sobre de ejemplo</span>
+        </div>
+        <button type="button" id="close-sample-modal-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition" aria-label="Cerrar vista previa">
+          ✕
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-3">
+          Ejemplo ficticio · No afecta al sorteo real
+        </span>
+        <p class="text-xs uppercase tracking-widest text-forest/60 font-bold">Sobre confidencial para</p>
+        <h3 class="font-serif text-2xl font-extrabold text-christmas-red mt-1">Invitado de Prueba</h3>
+
+        <div id="sample-sealed-box" class="mt-5 p-5 rounded-2xl bg-gradient-to-br from-christmas-red to-christmas-redDark text-white border border-christmas-gold/60 shadow-lg">
+          <div class="w-12 h-12 mx-auto mb-2.5 rounded-full bg-christmas-gold text-forest-dark font-serif font-extrabold text-xl flex items-center justify-center shadow-md">
+            ★
+          </div>
+          <p class="text-xs text-christmas-goldLight font-medium mb-4">
+            Mantén pulsado 2 segundos para comprobar cómo lo abrirán tus amigos
+          </p>
+          <button
+            type="button"
+            id="sample-hold-btn"
+            class="relative overflow-hidden w-full py-3.5 px-4 rounded-xl bg-white text-forest-dark font-bold text-sm shadow-md select-none touch-none"
+          >
+            <span id="sample-hold-progress" class="absolute inset-0 bg-christmas-gold/45 w-0 pointer-events-none"></span>
+            <span class="relative z-10">🎁 Mantener pulsado para abrir</span>
+          </button>
+        </div>
+
+        <div id="sample-revealed-box" class="hidden mt-5 p-5 rounded-2xl bg-emerald-50 border-2 border-christmas-gold">
+          <p class="text-xs uppercase tracking-wider text-forest/70 font-bold">¡Te ha tocado hacerle regalo a...</p>
+          <p class="font-serif text-3xl font-extrabold text-christmas-red my-2">🎅 Papá Noel</p>
+          <p class="text-xs text-forest/75">¡Así de bonito y seguro lo verá cada participante en su móvil!</p>
+          <button type="button" id="sample-reset-btn" class="mt-4 px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-light transition">
+            Volver a cerrar sobre
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificación flotante -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"></div>
+
+  <script>
+    // =========================================================================
+    // MOTOR SINTETIZADOR DE RESPALDO OFFLINE (JAZZ NAVIDEÑO + CHIMENEA)
+    // =========================================================================
+    class ChristmasJazzEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.fireplaceNode = null;
+        this.timerId = null;
+        this.isPlaying = false;
+        this.step = 0;
+        this.volume = 0.55;
+        this.chords = [
+          { notes: [261.63, 329.63, 392.0, 493.88], bass: 130.81, fifth: 196.0 },
+          { notes: [220.0, 261.63, 329.63, 392.0], bass: 110.0, fifth: 164.81 },
+          { notes: [293.66, 349.23, 440.0, 523.25], bass: 146.83, fifth: 220.0 },
+          { notes: [196.0, 246.94, 293.66, 349.23], bass: 98.0, fifth: 146.83 }
+        ];
+        this.melodyNotes = [
+          659.25, 0, 587.33, 523.25,
+          493.88, 0, 440.0, 392.0,
+          440.0, 523.25, 659.25, 0,
+          587.33, 0, 493.88, 0
+        ];
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      setVolume(val) {
+        this.volume = Math.max(0, Math.min(1, val));
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05);
+        }
+      }
+
+      startFireplaceCrackle() {
+        if (!this.ctx || this.fireplaceNode) return;
+        const bufferSize = this.ctx.sampleRate * 2;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() < 0.004 ? (Math.random() * 2 - 1) * 0.45 : (Math.random() * 2 - 1) * 0.008;
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        noise.loop = true;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1100;
+
+        const gain = this.ctx.createGain();
+        gain.gain.value = 0.14;
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+        noise.start();
+        this.fireplaceNode = noise;
+      }
+
+      stopFireplaceCrackle() {
+        if (this.fireplaceNode) {
+          try { this.fireplaceNode.stop(); } catch (_) {}
+          this.fireplaceNode = null;
+        }
+      }
+
+      playRhodesChord(freqs, time, duration) {
+        freqs.forEach(freq => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, time);
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(0.045, time + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(time);
+          osc.stop(time + duration + 0.05);
+        });
+      }
+
+      playUprightBass(freq, time, duration) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(0.14, time + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(time);
+        osc.stop(time + duration + 0.04);
+      }
+
+      playBrushRide(time, accent) {
+        const bufferSize = Math.floor(this.ctx.sampleRate * 0.12);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.value = 5200;
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(accent ? 0.055 : 0.03, time);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+        noise.start(time);
+      }
+
+      playVibraphoneNote(freq, time, duration) {
+        if (!freq) return;
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const overGain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+
+        overtone.type = 'sine';
+        overtone.frequency.setValueAtTime(freq * 4, time);
+        overGain.gain.setValueAtTime(0.025, time);
+        overGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.18);
+
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(0.09, time + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+
+        osc.connect(gain);
+        overtone.connect(overGain);
+        overGain.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(time);
+        overtone.start(time);
+        osc.stop(time + duration + 0.05);
+        overtone.stop(time + duration + 0.05);
+      }
+
+      tick() {
+        if (!this.isPlaying || !this.ctx) return;
+        const now = this.ctx.currentTime + 0.03;
+        const beatInBar = this.step % 4;
+        const barIndex = Math.floor(this.step / 4) % this.chords.length;
+        const chord = this.chords[barIndex];
+
+        if (beatInBar === 0) {
+          this.playRhodesChord(chord.notes, now, 1.5);
+        } else if (beatInBar === 2) {
+          this.playRhodesChord(chord.notes.slice(1), now + 0.06, 0.95);
+        }
+
+        const bassNote = beatInBar === 0 ? chord.bass : (beatInBar === 2 ? chord.fifth : chord.bass * 1.122);
+        this.playUprightBass(bassNote, now, 0.44);
+
+        this.playBrushRide(now, beatInBar === 1 || beatInBar === 3);
+        if (beatInBar === 1 || beatInBar === 3) {
+          this.playBrushRide(now + 0.31, false);
+        }
+
+        const melFreq = this.melodyNotes[this.step % this.melodyNotes.length];
+        if (melFreq) {
+          this.playVibraphoneNote(melFreq, now, 0.68);
+        }
+
+        this.step++;
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.stop();
+          return false;
+        } else {
+          this.start();
+          return true;
+        }
+      }
+
+      start() {
+        this.initContext();
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.startFireplaceCrackle();
+        this.tick();
+        this.timerId = window.setInterval(() => this.tick(), 480);
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timerId) {
+          clearInterval(this.timerId);
+          this.timerId = null;
+        }
+        this.stopFireplaceCrackle();
+      }
+    }
+
+    // =========================================================================
+    // CONTROLADOR DE MÚSICA NAVIDEÑA DE YOUTUBE (0hJ-n7Q_7zI)
+    // =========================================================================
+    class YouTubeChristmasController {
+      constructor(videoId, fallbackEngine) {
+        this.videoId = videoId;
+        this.fallbackEngine = fallbackEngine;
+        this.player = null;
+        this.isReady = false;
+        this.hasFailed = false;
+        this.isPlaying = false;
+        this.pendingPlay = false;
+        this.volume = 55;
+        this.onStateChangeCallback = null;
+        this.fallbackTimer = null;
+      }
+
+      init(onStateChange) {
+        this.onStateChangeCallback = onStateChange;
+
+        const createPlayer = () => {
+          if (!window.YT || !window.YT.Player) return;
+          try {
+            this.player = new window.YT.Player('yt-jazz-player-frame', {
+              height: '60',
+              width: '60',
+              videoId: this.videoId,
+              playerVars: {
+                autoplay: 0,
+                controls: 0,
+                disablekb: 1,
+                fs: 0,
+                loop: 1,
+                playlist: this.videoId,
+                modestbranding: 1,
+                playsinline: 1,
+                rel: 0
+              },
+              events: {
+                onReady: () => {
+                  this.isReady = true;
+                  clearTimeout(this.fallbackTimer);
+                  this.player.setVolume(this.volume);
+                  if (this.pendingPlay) {
+                    this.pendingPlay = false;
+                    this.player.playVideo();
+                  }
+                },
+                onStateChange: event => {
+                  if (event.data === window.YT.PlayerState.PLAYING) {
+                    this.isPlaying = true;
+                    if (this.onStateChangeCallback) this.onStateChangeCallback(true);
+                  } else if (
+                    event.data === window.YT.PlayerState.PAUSED ||
+                    event.data === window.YT.PlayerState.ENDED
+                  ) {
+                    if (event.data === window.YT.PlayerState.ENDED) {
+                      this.player.playVideo();
+                      return;
+                    }
+                    this.isPlaying = false;
+                    if (this.onStateChangeCallback) this.onStateChangeCallback(false);
+                  }
+                },
+                onError: () => {
+                  this.activateFallback();
+                }
+              }
+            });
+          } catch (_) {
+            this.activateFallback();
+          }
+        };
+
+        if (window.YT && window.YT.Player) {
+          createPlayer();
+        } else {
+          window.onYouTubeIframeAPIReady = createPlayer;
+          const tag = document.createElement('script');
+          tag.src = 'https://www.youtube.com/iframe_api';
+          tag.onerror = () => this.activateFallback();
+          document.head.appendChild(tag);
+        }
+      }
+
+      activateFallback() {
+        clearTimeout(this.fallbackTimer);
+        this.hasFailed = true;
+        if (this.isPlaying || this.pendingPlay) {
+          this.pendingPlay = false;
+          this.fallbackEngine.setVolume(this.volume / 100);
+          this.fallbackEngine.start();
+          this.isPlaying = true;
+          if (this.onStateChangeCallback) this.onStateChangeCallback(true);
+        }
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.pause();
+          return false;
+        } else {
+          this.play();
+          return true;
+        }
+      }
+
+      play() {
+        this.isPlaying = true;
+        if (this.onStateChangeCallback) this.onStateChangeCallback(true);
+
+        if (this.hasFailed) {
+          this.fallbackEngine.setVolume(this.volume / 100);
+          this.fallbackEngine.start();
+          return;
+        }
+
+        if (this.isReady && this.player && typeof this.player.playVideo === 'function') {
+          this.player.setVolume(this.volume);
+          this.player.playVideo();
+        } else {
+          this.pendingPlay = true;
+          clearTimeout(this.fallbackTimer);
+          this.fallbackTimer = setTimeout(() => {
+            if (!this.isReady) this.activateFallback();
+          }, 3500);
+        }
+      }
+
+      pause() {
+        this.isPlaying = false;
+        this.pendingPlay = false;
+        clearTimeout(this.fallbackTimer);
+        if (this.onStateChangeCallback) this.onStateChangeCallback(false);
+
+        if (this.isReady && this.player && typeof this.player.pauseVideo === 'function') {
+          try { this.player.pauseVideo(); } catch (_) {}
+        }
+        if (this.fallbackEngine.isPlaying) {
+          this.fallbackEngine.stop();
+        }
+      }
+
+      setVolume(valPercent) {
+        this.volume = Math.max(0, Math.min(100, valPercent));
+        if (this.isReady && this.player && typeof this.player.setVolume === 'function') {
+          try { this.player.setVolume(this.volume); } catch (_) {}
+        }
+        this.fallbackEngine.setVolume(this.volume / 100);
+      }
+    }
+
+    // =========================================================================
+    // ESTADO GLOBAL DE LA APLICACIÓN
+    // =========================================================================
+    const STORAGE_KEY = 'amigo_invisible_group_v2';
+    const YOUTUBE_VIDEO_ID = '0hJ-n7Q_7zI';
+
+    const state = {
+      participants: [], // [{ id, name }]
+      exclusions: [],   // [{ id, giverId, receiverId }]
+      noMutual: true,
+      assignments: [],  // [{ giver, sent, fileName, whatsappMsg, htmlContent }]
+      filter: 'all',
+      searchQuery: ''
+    };
+
+    const jazzEngine = new ChristmasJazzEngine();
+    const ytChristmasMusic = new YouTubeChristmasController(YOUTUBE_VIDEO_ID, jazzEngine);
+
+    // =========================================================================
+    // UTILIDADES GENERALES
+    // =========================================================================
+    function generateId() {
+      return Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeFileName(name) {
+      return name
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9_-]/g, '_')
+        .replace(/_+/g, '_')
+        .replace(/^_|_$/g, '') || 'Participante';
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-forest-dark text-christmas-cream border-christmas-gold',
+        success: 'bg-emerald-900 text-white border-emerald-400',
+        error: 'bg-christmas-redDark text-white border-amber-300'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold text-center fade-slide-in ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    // =========================================================================
+    // PERSISTENCIA LOCAL (SOLO CONFIGURACIÓN, NUNCA RESULTADOS DEL SORTEO)
+    // =========================================================================
+    function saveGroupToStorage() {
+      try {
+        const payload = {
+          eventName: document.getElementById('event-name').value.trim(),
+          eventBudget: document.getElementById('event-budget').value.trim(),
+          eventDate: document.getElementById('event-date').value,
+          eventNotes: document.getElementById('event-notes').value.trim(),
+          participants: state.participants,
+          exclusions: state.exclusions,
+          noMutual: state.noMutual
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function applyImportedGroupData(data) {
+      if (!data || typeof data !== 'object') return false;
+      if (typeof data.eventName === 'string') document.getElementById('event-name').value = data.eventName;
+      if (typeof data.eventBudget === 'string') document.getElementById('event-budget').value = data.eventBudget;
+      if (typeof data.eventDate === 'string') document.getElementById('event-date').value = data.eventDate;
+      if (typeof data.eventNotes === 'string') document.getElementById('event-notes').value = data.eventNotes;
+
+      if (Array.isArray(data.participants)) {
+        state.participants = data.participants
+          .filter(p => p && typeof p.name === 'string' && p.name.trim())
+          .map(p => ({ id: p.id || generateId(), name: p.name.trim() }));
+      }
+      if (Array.isArray(data.exclusions)) {
+        const validIds = new Set(state.participants.map(p => p.id));
+        state.exclusions = data.exclusions.filter(
+          e => e && validIds.has(e.giverId) && validIds.has(e.receiverId) && e.giverId !== e.receiverId
+        );
+      }
+      if (typeof data.noMutual === 'boolean') {
+        state.noMutual = data.noMutual;
+        document.getElementById('no-mutual-checkbox').checked = data.noMutual;
+      }
+      renderParticipants();
+      renderExclusions();
+      saveGroupToStorage();
+      return true;
+    }
+
+    function loadGroupFromStorage() {
+      // Primero comprobar si viene un grupo compartido en el hash de la URL
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#grupo=')) {
+        try {
+          const encoded = decodeURIComponent(hash.slice(7));
+          const jsonStr = decodeURIComponent(escape(atob(encoded)));
+          const parsed = JSON.parse(jsonStr);
+          if (applyImportedGroupData(parsed)) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+            showToast('¡Grupo cargado desde el enlace compartido! 🎄', 'success');
+            return;
+          }
+        } catch (_) {}
+      }
+
+      // Cargar desde localStorage si existe
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        applyImportedGroupData(parsed);
+      } catch (_) {}
+    }
+
+    function encodeGroupConfig() {
+      const payload = {
+        eventName: document.getElementById('event-name').value.trim(),
+        eventBudget: document.getElementById('event-budget').value.trim(),
+        eventDate: document.getElementById('event-date').value,
+        eventNotes: document.getElementById('event-notes').value.trim(),
+        participants: state.participants,
+        exclusions: state.exclusions,
+        noMutual: state.noMutual
+      };
+      const jsonStr = JSON.stringify(payload);
+      return btoa(unescape(encodeURIComponent(jsonStr)));
+    }
+
+    // =========================================================================
+    // GESTIÓN DE PARTICIPANTES Y EXCLUSIONES
+    // =========================================================================
+    function addParticipant(rawName) {
+      const clean = rawName.trim().replace(/\s+/g, ' ');
+      if (!clean) return false;
+
+      const exists = state.participants.some(
+        p => p.name.toLowerCase() === clean.toLowerCase()
+      );
+      if (exists) {
+        showToast(`"${clean}" ya está en la lista`, 'error');
+        return false;
+      }
+
+      state.participants.push({ id: generateId(), name: clean });
+      renderParticipants();
+      renderExclusions();
+      saveGroupToStorage();
+      return true;
+    }
+
+    function removeParticipant(id) {
+      state.participants = state.participants.filter(p => p.id !== id);
+      state.exclusions = state.exclusions.filter(
+        e => e.giverId !== id && e.receiverId !== id
+      );
+      renderParticipants();
+      renderExclusions();
+      saveGroupToStorage();
+    }
+
+    function renderParticipants() {
+      const count = state.participants.length;
+      const badge = document.getElementById('participant-count-badge');
+      const emptyState = document.getElementById('empty-participants-state');
+      const chipsContainer = document.getElementById('participants-chips');
+      const clearBtn = document.getElementById('clear-all-participants-btn');
+
+      badge.textContent = `${count} ${count === 1 ? 'participante' : 'participantes'}`;
+
+      if (count === 0) {
+        emptyState.classList.remove('hidden');
+        chipsContainer.classList.add('hidden');
+        chipsContainer.innerHTML = '';
+        clearBtn.classList.add('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        chipsContainer.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+
+        chipsContainer.innerHTML = state.participants
+          .map(
+            p => `
+            <div class="inline-flex items-center gap-2 pl-3.5 pr-2 py-2 rounded-full bg-white border border-christmas-gold/70 shadow-2xs text-sm font-semibold text-forest">
+              <span class="text-christmas-red text-xs">🎄</span>
+              <span>${escapeHtml(p.name)}</span>
+              <button
+                type="button"
+                onclick="removeParticipant('${p.id}')"
+                aria-label="Eliminar a ${escapeHtml(p.name)}"
+                class="w-6 h-6 rounded-full bg-forest/5 hover:bg-christmas-red hover:text-white text-forest/60 flex items-center justify-center text-xs transition"
+              >
+                ✕
+              </button>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      updateExclusionSelects();
+    }
+
+    function updateExclusionSelects() {
+      const giverSelect = document.getElementById('exclusion-giver');
+      const receiverSelect = document.getElementById('exclusion-receiver');
+      const prevGiver = giverSelect.value;
+      const prevReceiver = receiverSelect.value;
+
+      const optionsHtml =
+        '<option value="">Selecciona...</option>' +
+        state.participants
+          .map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`)
+          .join('');
+
+      giverSelect.innerHTML = optionsHtml;
+      receiverSelect.innerHTML = optionsHtml;
+
+      if (state.participants.some(p => p.id === prevGiver)) giverSelect.value = prevGiver;
+      if (state.participants.some(p => p.id === prevReceiver)) receiverSelect.value = prevReceiver;
+    }
+
+    function addExclusionRule(giverId, receiverId) {
+      if (giverId === receiverId) return;
+      const already = state.exclusions.some(
+        e => e.giverId === giverId && e.receiverId === receiverId
+      );
+      if (!already) {
+        state.exclusions.push({ id: generateId(), giverId, receiverId });
+      }
+    }
+
+    function removeExclusion(id) {
+      state.exclusions = state.exclusions.filter(e => e.id !== id);
+      renderExclusions();
+      saveGroupToStorage();
+    }
+
+    function renderExclusions() {
+      const listEl = document.getElementById('exclusions-list');
+      const badge = document.getElementById('exclusions-count-badge');
+
+      if (state.exclusions.length === 0) {
+        badge.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      badge.textContent = state.exclusions.length;
+      badge.classList.remove('hidden');
+
+      const mapById = Object.fromEntries(state.participants.map(p => [p.id, p.name]));
+
+      listEl.innerHTML = state.exclusions
+        .map(rule => {
+          const gName = mapById[rule.giverId] || '?';
+          const rName = mapById[rule.receiverId] || '?';
+          return `
+            <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-forest/15 text-xs sm:text-sm">
+              <div class="flex items-center gap-2 text-forest">
+                <span class="font-bold">${escapeHtml(gName)}</span>
+                <span class="text-christmas-red font-semibold">no regala a</span>
+                <span class="font-bold">${escapeHtml(rName)}</span>
+              </div>
+              <button
+                type="button"
+                onclick="removeExclusion('${rule.id}')"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold text-christmas-red hover:bg-christmas-red/10 transition"
+              >
+                Quitar
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // ALGORITMO DE SORTEO CON BACKTRACKING Y DIAGNÓSTICO INTELIGENTE
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function solveSecretSanta(participants, exclusions, noMutual) {
+      const blockedSet = new Set(exclusions.map(e => `${e.giverId}->${e.receiverId}`));
+
+      // Comprobar primero si alguien se ha quedado sin candidatos posibles
+      const candidatesMap = new Map();
+      for (const giver of participants) {
+        const validReceivers = participants.filter(
+          r => r.id !== giver.id && !blockedSet.has(`${giver.id}->${r.id}`)
+        );
+        if (validReceivers.length === 0) {
+          return {
+            ok: false,
+            error: `"${giver.name}" no tiene a nadie disponible a quien regalar con las exclusiones actuales.`
+          };
+        }
+        candidatesMap.set(giver.id, shuffleArray(validReceivers));
+      }
+
+      // Ordenar primero quienes tienen menos opciones (heurística MRV)
+      const orderedGivers = [...participants].sort(
+        (a, b) => candidatesMap.get(a.id).length - candidatesMap.get(b.id).length
+      );
+
+      const usedReceivers = new Set();
+      const chosenPairs = new Map(); // giverId -> receiver
+
+      function backtrack(idx) {
+        if (idx === orderedGivers.length) return true;
+        const giver = orderedGivers[idx];
+        const options = candidatesMap.get(giver.id);
+
+        for (const candidate of options) {
+          if (usedReceivers.has(candidate.id)) continue;
+
+          if (noMutual) {
+            const candidateGivesTo = chosenPairs.get(candidate.id);
+            if (candidateGivesTo && candidateGivesTo.id === giver.id) {
+              continue;
+            }
+          }
+
+          usedReceivers.add(candidate.id);
+          chosenPairs.set(giver.id, candidate);
+
+          if (backtrack(idx + 1)) return true;
+
+          usedReceivers.delete(candidate.id);
+          chosenPairs.delete(giver.id);
+        }
+        return false;
+      }
+
+      const solved = backtrack(0);
+      if (!solved) {
+        if (noMutual && participants.length <= 4) {
+          return {
+            ok: false,
+            error: 'No hay combinación posible con las exclusiones actuales y la regla de evitar regalos mutuos. Prueba a desactivar "Evitar regalos mutuos" o quitar una restricción.'
+          };
+        }
+        return {
+          ok: false,
+          error: 'Las exclusiones actuales bloquean el sorteo (alguien se queda sin pareja válida). Revisa las restricciones o desactiva "Evitar regalos mutuos".'
+        };
+      }
+
+      // Devolver en el orden original de participantes
+      const result = participants.map(giver => ({
+        giver,
+        receiver: chosenPairs.get(giver.id)
+      }));
+
+      return { ok: true, pairs: result };
+    }
+
+    // =========================================================================
+    // GENERACIÓN DE SOBRE INDIVIDUAL AUTÓNOMO (.HTML) PARA WHATSAPP
+    // =========================================================================
+    function obfuscateSecret(text, key) {
+      const encoder = new TextEncoder();
+      const textBytes = encoder.encode(text);
+      const keyBytes = encoder.encode(key || 'NAVIDAD');
+      const out = new Uint8Array(textBytes.length);
+      for (let i = 0; i < textBytes.length; i++) {
+        out[i] = textBytes[i] ^ keyBytes[i % keyBytes.length];
+      }
+      let bin = '';
+      for (let i = 0; i < out.length; i++) {
+        bin += String.fromCharCode(out[i]);
+      }
+      return btoa(bin);
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function buildParticipantHtmlFile(giverName, receiverName, details) {
+      const secretKey = generateId();
+      const cipherText = obfuscateSecret(receiverName, secretKey);
+      const safeGiver = escapeHtml(giverName);
+      const safeEventName = escapeHtml(details.eventName || 'Amigo Invisible Navideño');
+      const safeBudget = escapeHtml(details.budget);
+      const safeDateDisplay = escapeHtml(formatDisplayDate(details.date));
+      const rawIsoDate = details.date || '';
+      const safeNotes = escapeHtml(details.notes);
+
+      const detailsItems = [];
+      if (safeBudget) detailsItems.push(`<div class="detail-row"><span>🎁 Presupuesto:</span><strong>${safeBudget}</strong></div>`);
+      if (safeDateDisplay) detailsItems.push(`<div class="detail-row"><span>📅 Fecha:</span><strong>${safeDateDisplay}</strong></div>`);
+      if (safeNotes) detailsItems.push(`<div class="detail-row"><span>📝 Nota:</span><strong>${safeNotes}</strong></div>`);
+
+      const calendarButtonHtml = rawIsoDate
+        ? `<button type="button" id="calendar-btn" class="secondary-btn" onclick="downloadCalendarEvent()">📅 Guardar fecha en mi calendario</button>`
+        : '';
+
+      return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre Secreto para ${safeGiver} · ${safeEventName}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1d4d38 0%, #0b2218 100%);
+      color: #143627;
+    }
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 420px;
+      background: #fdfbf7;
+      border-radius: 28px;
+      border: 2px solid #d4af37;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      text-align: center;
+    }
+    .candy-bar {
+      height: 8px;
+      background: repeating-linear-gradient(-45deg, #b91c1c 0 10px, #fdfbf7 10px 18px, #143627 18px 28px, #d4af37 28px 34px);
+    }
+    .header {
+      background: linear-gradient(135deg, #0b2218, #143627);
+      color: #fdfbf7;
+      padding: 24px 20px;
+      border-bottom: 2px solid #d4af37;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #f5d061;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    .body {
+      padding: 26px 22px;
+    }
+    .for-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #5c7569;
+      font-weight: 700;
+    }
+    .giver-name {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #b91c1c;
+      margin: 4px 0 18px;
+    }
+    .envelope {
+      background: linear-gradient(145deg, #b91c1c, #881313);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 18px;
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 12px 26px rgba(136, 19, 19, 0.32);
+    }
+    .wax-seal {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f5d061, #b8860b);
+      color: #0b2218;
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .envelope p {
+      font-size: 13px;
+      color: #f3e5ab;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+    .hold-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 15px 16px;
+      border: none;
+      border-radius: 14px;
+      background: #fdfbf7;
+      color: #0b2218;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    .hold-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: rgba(212, 175, 55, 0.48);
+      pointer-events: none;
+    }
+    .hold-text {
+      position: relative;
+      z-index: 2;
+    }
+    .revealed-box {
+      display: none;
+      background: #f0fdf4;
+      border: 2px solid #d4af37;
+      border-radius: 22px;
+      padding: 24px 18px;
+    }
+    .revealed-sub {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #1d4d38;
+    }
+    .target-name {
+      font-family: Georgia, serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #b91c1c;
+      margin: 10px 0;
+      word-break: break-word;
+    }
+    .details-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #f5efe2;
+      text-align: left;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .secondary-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(20, 54, 39, 0.22);
+      background: #fff;
+      color: #143627;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ios-warning {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="card">
+    <div class="candy-bar"></div>
+    <div class="header">
+      <div class="badge">🎄 Amigo Invisible Secreto</div>
+      <h1>${safeEventName}</h1>
+    </div>
+    <div class="body">
+      <noscript>
+        <div class="ios-warning">
+          <strong>📱 ¿Estás abriendo esto desde iPhone / WhatsApp?</strong><br />
+          La vista rápida de WhatsApp bloquea los botones interactivos. Pulsa el icono de <strong>Compartir (cuadrado con flecha)</strong> y elige <strong>"Abrir en Safari"</strong> para revelar tu regalo.
+        </div>
+      </noscript>
+
+      <div class="for-label">Sobre confidencial para</div>
+      <div class="giver-name">${safeGiver}</div>
+
+      <div id="sealed-view" class="envelope">
+        <div class="wax-seal">★</div>
+        <p>Asegúrate de que nadie esté mirando tu pantalla antes de abrir tu sobre.</p>
+        <button type="button" id="hold-btn" class="hold-btn">
+          <span id="hold-fill" class="hold-fill"></span>
+          <span class="hold-text">🎁 Mantén pulsado 2s para abrir</span>
+        </button>
+      </div>
+
+      <div id="revealed-view" class="revealed-box">
+        <div class="revealed-sub">¡Te ha tocado regalar a...</div>
+        <div id="secret-target" class="target-name"></div>
+        <p style="font-size:12px;color:#3f5c4e;">¡Guarda bien el secreto hasta el día del intercambio! 🤫🎄</p>
+        ${calendarButtonHtml}
+        <button type="button" class="secondary-btn" onclick="hideSecret()">🙈 Volver a ocultar por privacidad</button>
+      </div>
+
+      ${detailsItems.length > 0 ? `<div class="details-box">${detailsItems.join('')}</div>` : ''}
+    </div>
+  </div>
+
+  <script>
+    const CIPHER = "${cipherText}";
+    const KEY = "${secretKey}";
+    const EVENT_TITLE = ${JSON.stringify(details.eventName || 'Amigo Invisible Navideño')};
+    const EVENT_DATE = ${JSON.stringify(rawIsoDate)};
+    const EVENT_BUDGET = ${JSON.stringify(details.budget || '')};
+    const EVENT_NOTES = ${JSON.stringify(details.notes || '')};
+
+    function decodeSecret(cipherB64, key) {
+      const bin = atob(cipherB64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const keyBytes = new TextEncoder().encode(key);
+      const out = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i++) {
+        out[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
+      }
+      return new TextDecoder().decode(out);
+    }
+
+    const holdBtn = document.getElementById('hold-btn');
+    const holdFill = document.getElementById('hold-fill');
+    let holdTimer = null;
+    let startTime = 0;
+    const HOLD_DURATION = 1800;
+
+    function updateHold() {
+      const elapsed = Date.now() - startTime;
+      const pct = Math.min(100, (elapsed / HOLD_DURATION) * 100);
+      holdFill.style.width = pct + '%';
+      if (pct >= 100) {
+        revealSecret();
+      } else {
+        holdTimer = requestAnimationFrame(updateHold);
+      }
+    }
+
+    function startHold(e) {
+      if (e) e.preventDefault();
+      startTime = Date.now();
+      cancelAnimationFrame(holdTimer);
+      holdTimer = requestAnimationFrame(updateHold);
+    }
+
+    function cancelHold() {
+      cancelAnimationFrame(holdTimer);
+      holdFill.style.width = '0%';
+    }
+
+    holdBtn.addEventListener('mousedown', startHold);
+    holdBtn.addEventListener('touchstart', startHold, { passive: false });
+    window.addEventListener('mouseup', cancelHold);
+    window.addEventListener('touchend', cancelHold);
+
+    function revealSecret() {
+      cancelHold();
+      document.getElementById('secret-target').textContent = '🎅 ' + decodeSecret(CIPHER, KEY);
+      document.getElementById('sealed-view').style.display = 'none';
+      document.getElementById('revealed-view').style.display = 'block';
+      launchConfetti();
+    }
+
+    function hideSecret() {
+      document.getElementById('secret-target').textContent = '';
+      document.getElementById('revealed-view').style.display = 'none';
+      document.getElementById('sealed-view').style.display = 'block';
+    }
+
+    function downloadCalendarEvent() {
+      if (!EVENT_DATE) return;
+      const cleanDate = EVENT_DATE.replace(/-/g, '');
+      const descParts = ['Intercambio de Amigo Invisible (nombre secreto omitido por privacidad).'];
+      if (EVENT_BUDGET) descParts.push('Presupuesto: ' + EVENT_BUDGET);
+      if (EVENT_NOTES) descParts.push('Notas: ' + EVENT_NOTES);
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Amigo Invisible Navideno//ES',
+        'BEGIN:VEVENT',
+        'DTSTART;VALUE=DATE:' + cleanDate,
+        'DTEND;VALUE=DATE:' + cleanDate,
+        'SUMMARY:' + EVENT_TITLE.replace(/[,;]/g, ' '),
+        'DESCRIPTION:' + descParts.join(' | ').replace(/[,;]/g, ' '),
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\\r\\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Amigo_Invisible.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#b91c1c', '#d4af37', '#143627', '#f5d061', '#22c55e'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 8,
+        vy: 2.5 + Math.random() * 3.5,
+        vx: -1.5 + Math.random() * 3,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.1 + Math.random() * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        frames++;
+        if (frames < 180) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      frame();
+    }
+  <\/script>
+</body>
+</html>`;
+    }
+
+    // =========================================================================
+    // RENDERIZADO DEL PASO 2 (TARJETAS DE ENVÍO SIN DESBORDAMIENTO)
+    // =========================================================================
+    function canShareHtmlFiles() {
+      try {
+        if (!navigator.share || !navigator.canShare) return false;
+        const testFile = new File(['<html></html>'], 'test.html', { type: 'text/html' });
+        return navigator.canShare({ files: [testFile] });
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function updateProgressUI() {
+      const total = state.assignments.length;
+      const sentCount = state.assignments.filter(a => a.sent).length;
+      const pct = total > 0 ? Math.round((sentCount / total) * 100) : 0;
+
+      document.getElementById('sent-progress-text').textContent = `${sentCount} de ${total} enviados`;
+      document.getElementById('sent-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderResultsList() {
+      const container = document.getElementById('results-list');
+      const supportsShare = canShareHtmlFiles();
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.assignments
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) => {
+          if (state.filter === 'pending' && item.sent) return false;
+          if (state.filter === 'sent' && !item.sent) return false;
+          if (query && !item.giver.name.toLowerCase().includes(query)) return false;
+          return true;
+        });
+
+      updateProgressUI();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="festive-card rounded-3xl p-8 text-center">
+            <p class="font-serif text-lg font-bold text-forest">No hay participantes en esta vista</p>
+            <p class="text-xs text-forest/70 mt-1">Prueba a cambiar el filtro o limpiar el buscador.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(({ item, index }) => {
+          const statusBadge = item.sent
+            ? `<button type="button" onclick="toggleSentStatus(${index})" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold flex items-center gap-1 shrink-0" title="Pulsa para marcar como pendiente"><span>✓</span><span>Enviado</span></button>`
+            : `<button type="button" onclick="toggleSentStatus(${index})" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold flex items-center gap-1 shrink-0" title="Pulsa para marcar como enviado"><span>⏳</span><span>Pendiente</span></button>`;
+
+          const shareBtnHtml = supportsShare
+            ? `
+              <button
+                type="button"
+                onclick="shareParticipantFile(${index})"
+                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                </svg>
+                <span class="truncate">Enviar por WhatsApp a ${escapeHtml(item.giver.name)}</span>
+              </button>
+            `
+            : '';
+
+          return `
+            <div class="festive-card rounded-3xl overflow-hidden transition ${item.sent ? 'opacity-90' : ''}">
+              <div class="candy-cane-strip"></div>
+              <div class="p-4 sm:p-5 space-y-3.5">
+                <!-- Cabecera de tarjeta: Nombre y estado -->
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-2xl bg-christmas-red/10 border border-christmas-red/20 text-christmas-red font-serif font-extrabold text-base flex items-center justify-center shrink-0">
+                      ${escapeHtml(item.giver.name.charAt(0).toUpperCase())}
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="font-serif text-lg font-bold text-forest truncate">
+                        Para: ${escapeHtml(item.giver.name)}
+                      </h3>
+                      <p class="text-[11px] text-forest/60 break-all">
+                        📄 ${escapeHtml(item.fileName)}
+                      </p>
+                    </div>
+                  </div>
+                  ${statusBadge}
+                </div>
+
+                <!-- Botón principal móvil (Web Share API) -->
+                ${shareBtnHtml}
+
+                <!-- Botones secundarios bien ajustados al ancho del contenedor -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onclick="downloadParticipantFile(${index})"
+                    class="w-full py-2.5 px-3.5 rounded-xl bg-forest hover:bg-forest-light text-white text-xs font-semibold transition flex items-center justify-center gap-2"
+                  >
+                    <svg class="w-4 h-4 text-christmas-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    <span class="truncate">Descargar sobre (.html)</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="copyWhatsappMessage(${index})"
+                    class="w-full py-2.5 px-3.5 rounded-xl border border-forest/20 bg-white hover:bg-christmas-cream text-forest text-xs font-semibold transition flex items-center justify-center gap-2"
+                  >
+                    <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    <span class="truncate">Copiar mensaje WhatsApp</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      updateProgressUI();
+    }
+
+    function toggleSentStatus(index) {
+      if (!state.assignments[index]) return;
+      state.assignments[index].sent = !state.assignments[index].sent;
+      renderResultsList();
+    }
+
+    async function shareParticipantFile(index) {
+      const item = state.assignments[index];
+      if (!item) return;
+
+      try {
+        const file = new File([item.htmlContent], item.fileName, { type: 'text/html' });
+        await navigator.share({
+          title: `Amigo Invisible para ${item.giver.name}`,
+          text: item.whatsappMsg,
+          files: [file]
+        });
+        item.sent = true;
+        renderResultsList();
+        showToast(`¡Sobre de ${item.giver.name} compartido! 🎄`, 'success');
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          downloadParticipantFile(index);
+          showToast('Se ha descargado el archivo para que lo adjuntes en WhatsApp.', 'info');
+        }
+      }
+    }
+
+    function downloadParticipantFile(index) {
+      const item = state.assignments[index];
+      if (!item) return;
+
+      const blob = new Blob([item.htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = item.fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      item.sent = true;
+      renderResultsList();
+      showToast(`Descargado: ${item.fileName}`, 'success');
+    }
+
+    function copyWhatsappMessage(index) {
+      const item = state.assignments[index];
+      if (!item) return;
+
+      if (copyTextToClipboard(item.whatsappMsg)) {
+        showToast(`Mensaje copiado para ${item.giver.name} 📋`, 'success');
+      } else {
+        showToast('No se pudo copiar automáticamente.', 'error');
+      }
+    }
+
+    async function downloadAllAsZip() {
+      if (typeof JSZip === 'undefined') {
+        showToast('Descargando sobres uno a uno...', 'info');
+        state.assignments.forEach((_, idx) => downloadParticipantFile(idx));
+        return;
+      }
+
+      const zip = new JSZip();
+      state.assignments.forEach(item => {
+        zip.file(item.fileName, item.htmlContent);
+      });
+
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Sobres_Amigo_Invisible_Navidad.zip';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('¡Todos los sobres descargados en .ZIP! 🎁', 'success');
+    }
+
+    // =========================================================================
+    // EFECTOS AMBIENTALES: LUCES DE NAVIDAD Y COPOS DE NIEVE
+    // =========================================================================
+    function initChristmasLights() {
+      const container = document.getElementById('lights-container');
+      if (!container) return;
+      const count = window.innerWidth < 640 ? 14 : 26;
+      container.innerHTML = Array.from({ length: count })
+        .map(() => '<span class="light-bulb"></span>')
+        .join('');
+    }
+
+    function initSnowCanvas() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const totalFlakes = window.innerWidth < 640 ? 42 : 75;
+      const particles = Array.from({ length: totalFlakes }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: i % 4 === 0 ? 4 + Math.random() * 3 : 1.5 + Math.random() * 2.5,
+        speedY: 0.45 + Math.random() * 1.1,
+        speedX: -0.3 + Math.random() * 0.6,
+        opacity: 0.35 + Math.random() * 0.55,
+        angle: Math.random() * Math.PI * 2,
+        spin: -0.015 + Math.random() * 0.03,
+        isCrystal: i % 4 === 0
+      }));
+
+      function drawSnowflakeCrystal(x, y, radius, angle, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.strokeStyle = `rgba(255, 250, 235, ${Math.min(0.95, alpha * 1.45)})`;
+        ctx.lineWidth = 1.35;
+        ctx.beginPath();
+        for (let b = 0; b < 3; b++) {
+          const a = (b * Math.PI) / 3;
+          const dx = Math.cos(a) * radius;
+          const dy = Math.sin(a) * radius;
+          ctx.moveTo(-dx, -dy);
+          ctx.lineTo(dx, dy);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function animateSnow() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of particles) {
+          f.y += f.speedY;
+          f.x += f.speedX;
+          f.angle += f.spin;
+
+          if (f.y > height + 10) {
+            f.y = -10;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 10) f.x = -10;
+          if (f.x < -10) f.x = width + 10;
+
+          if (f.isCrystal) {
+            drawSnowflakeCrystal(f.x, f.y, f.r, f.angle, f.opacity);
+          } else {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 252, 240, ${Math.min(0.85, f.opacity * 1.15)})`;
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(animateSnow);
+      }
+      animateSnow();
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN Y EVENTOS DE INTERFAZ
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initChristmasLights();
+      initSnowCanvas();
+      loadGroupFromStorage();
+      // --- Controles del Reproductor de Jazz Navideño (YouTube) ---
+      const jazzToggleBtn = document.getElementById('jazz-toggle-btn');
+      const jazzPlayIcon = document.getElementById('jazz-play-icon');
+      const jazzEqualizer = document.getElementById('jazz-equalizer');
+      const jazzVolumeSlider = document.getElementById('jazz-volume-slider');
+
+      function updateJazzUI(playing) {
+        if (playing) {
+          jazzEqualizer.classList.add('eq-playing');
+          jazzPlayIcon.innerHTML = `
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z" />
+            </svg>
+          `;
+        } else {
+          jazzEqualizer.classList.remove('eq-playing');
+          jazzPlayIcon.innerHTML = `
+            <svg class="w-3.5 h-3.5 translate-x-[0.5px]" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+            </svg>
+          `;
+        }
+      }
+
+      ytChristmasMusic.init(updateJazzUI);
+
+      jazzToggleBtn.addEventListener('click', () => {
+        const playing = ytChristmasMusic.toggle();
+        if (playing) {
+          showToast('🎄 Reproduciendo Christmas Coffee Jazz', 'info');
+        }
+      });
+
+      jazzVolumeSlider.addEventListener('input', e => {
+        ytChristmasMusic.setVolume(Number(e.target.value));
+      });
+
+      // --- Guardado automático de detalles del evento ---
+      ['event-name', 'event-budget', 'event-date', 'event-notes'].forEach(id => {
+        document.getElementById(id).addEventListener('input', saveGroupToStorage);
+      });
+
+      // --- Añadir participante individual ---
+      const singleInput = document.getElementById('single-name-input');
+      document.getElementById('add-single-btn').addEventListener('click', () => {
+        if (addParticipant(singleInput.value)) {
+          singleInput.value = '';
+          singleInput.focus();
+        }
+      });
+
+      singleInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (addParticipant(singleInput.value)) {
+            singleInput.value = '';
+          }
+        }
+      });
+
+      // --- Pegado masivo de participantes ---
+      const bulkPanel = document.getElementById('bulk-panel');
+      const bulkTextarea = document.getElementById('bulk-names-textarea');
+
+      document.getElementById('bulk-toggle-btn').addEventListener('click', () => {
+        bulkPanel.classList.toggle('hidden');
+        if (!bulkPanel.classList.contains('hidden')) bulkTextarea.focus();
+      });
+
+      document.getElementById('cancel-bulk-btn').addEventListener('click', () => {
+        bulkPanel.classList.add('hidden');
+      });
+
+      document.getElementById('add-bulk-btn').addEventListener('click', () => {
+        const raw = bulkTextarea.value;
+        const names = raw
+          .split(/[\n,;]+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        let added = 0;
+        names.forEach(n => {
+          if (addParticipant(n)) added++;
+        });
+
+        bulkTextarea.value = '';
+        bulkPanel.classList.add('hidden');
+        if (added > 0) {
+          showToast(`Se añadieron ${added} ${added === 1 ? 'participante' : 'participantes'} 🎄`, 'success');
+        }
+      });
+
+      // --- Vaciar lista de participantes (doble clic de confirmación sin alert/confirm) ---
+      const clearAllBtn = document.getElementById('clear-all-participants-btn');
+      let clearConfirmTimeout = null;
+      clearAllBtn.addEventListener('click', () => {
+        if (clearAllBtn.dataset.confirming !== 'true') {
+          clearAllBtn.dataset.confirming = 'true';
+          clearAllBtn.textContent = '¿Seguro? Pulsa de nuevo';
+          clearConfirmTimeout = setTimeout(() => {
+            clearAllBtn.dataset.confirming = 'false';
+            clearAllBtn.textContent = 'Vaciar lista';
+          }, 3000);
+        } else {
+          clearTimeout(clearConfirmTimeout);
+          clearAllBtn.dataset.confirming = 'false';
+          clearAllBtn.textContent = 'Vaciar lista';
+          state.participants = [];
+          state.exclusions = [];
+          renderParticipants();
+          renderExclusions();
+          saveGroupToStorage();
+          showToast('Lista vaciada', 'info');
+        }
+      });
+
+      // --- Panel desplegable de Exclusiones ---
+      document.getElementById('toggle-exclusions-btn').addEventListener('click', function () {
+        const panel = document.getElementById('exclusions-panel');
+        const chevron = document.getElementById('exclusions-chevron');
+        const expanded = !panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        this.setAttribute('aria-expanded', String(!expanded));
+        chevron.style.transform = !expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+
+      document.getElementById('no-mutual-checkbox').addEventListener('change', e => {
+        state.noMutual = e.target.checked;
+        saveGroupToStorage();
+      });
+
+      document.getElementById('add-exclusion-btn').addEventListener('click', () => {
+        const giverId = document.getElementById('exclusion-giver').value;
+        const receiverId = document.getElementById('exclusion-receiver').value;
+        const mutual = document.getElementById('exclusion-mutual').checked;
+
+        if (!giverId || !receiverId) {
+          showToast('Selecciona ambas personas para crear la regla.', 'error');
+          return;
+        }
+        if (giverId === receiverId) {
+          showToast('Una persona ya está excluida de regalarse a sí misma.', 'error');
+          return;
+        }
+
+        addExclusionRule(giverId, receiverId);
+        if (mutual) addExclusionRule(receiverId, giverId);
+
+        renderExclusions();
+        saveGroupToStorage();
+        showToast('Restricción añadida', 'success');
+      });
+
+      // --- Panel desplegable de Transferencia PC <-> Móvil ---
+      document.getElementById('toggle-transfer-btn').addEventListener('click', function () {
+        const panel = document.getElementById('transfer-panel');
+        const chevron = document.getElementById('transfer-chevron');
+        const expanded = !panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        this.setAttribute('aria-expanded', String(!expanded));
+        chevron.style.transform = !expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+
+      document.getElementById('copy-group-code-btn').addEventListener('click', () => {
+        if (state.participants.length === 0) {
+          showToast('Añade al menos un participante antes de exportar.', 'error');
+          return;
+        }
+        const code = encodeGroupConfig();
+        if (copyTextToClipboard(code)) {
+          showToast('Código del grupo copiado 📋', 'success');
+        }
+      });
+
+      document.getElementById('copy-group-link-btn').addEventListener('click', () => {
+        if (state.participants.length === 0) {
+          showToast('Añade al menos un participante antes de generar el enlace.', 'error');
+          return;
+        }
+        const code = encodeGroupConfig();
+        const baseUrl = window.location.href.split('#')[0];
+        const shareUrl = `${baseUrl}#grupo=${encodeURIComponent(code)}`;
+        if (copyTextToClipboard(shareUrl)) {
+          showToast('Enlace directo copiado para abrir en tu móvil 📱', 'success');
+        }
+      });
+
+      document.getElementById('import-group-code-btn').addEventListener('click', () => {
+        const raw = document.getElementById('import-group-code-input').value.trim();
+        if (!raw) {
+          showToast('Pega primero un código de grupo.', 'error');
+          return;
+        }
+        try {
+          const cleanCode = raw.includes('#grupo=')
+            ? decodeURIComponent(raw.split('#grupo=')[1])
+            : raw;
+          const jsonStr = decodeURIComponent(escape(atob(cleanCode)));
+          const parsed = JSON.parse(jsonStr);
+          if (applyImportedGroupData(parsed)) {
+            document.getElementById('import-group-code-input').value = '';
+            showToast('¡Grupo cargado correctamente! 🎄', 'success');
+          } else {
+            showToast('El código no tiene un formato válido.', 'error');
+          }
+        } catch (_) {
+          showToast('Código inválido o incompleto.', 'error');
+        }
+      });
+
+      // --- Ejecutar el Sorteo Secreto ---
+      document.getElementById('perform-draw-btn').addEventListener('click', () => {
+        if (state.participants.length < 3) {
+          showToast('Necesitas al menos 3 participantes para hacer el sorteo.', 'error');
+          return;
+        }
+
+        const outcome = solveSecretSanta(
+          state.participants,
+          state.exclusions,
+          state.noMutual
+        );
+
+        if (!outcome.ok) {
+          showToast(outcome.error, 'error');
+          return;
+        }
+
+        const details = {
+          eventName: document.getElementById('event-name').value.trim() || 'Amigo Invisible Navideño',
+          budget: document.getElementById('event-budget').value.trim(),
+          date: document.getElementById('event-date').value,
+          notes: document.getElementById('event-notes').value.trim()
+        };
+
+        state.assignments = outcome.pairs.map(pair => {
+          const fileName = `Amigo_Invisible_Para_${sanitizeFileName(pair.giver.name)}.html`;
+          const htmlContent = buildParticipantHtmlFile(pair.giver.name, pair.receiver.name, details);
+          const whatsappMsg = `🎄 ¡Hola ${pair.giver.name}! Aquí tienes tu sobre secreto para *${details.eventName}*. Descarga y abre este archivo en tu navegador (si usas iPhone, dale a Compartir > Abrir en Safari) para descubrir a quién te toca regalar 🎁🤫`;
+
+          return {
+            giver: pair.giver,
+            sent: false,
+            fileName,
+            whatsappMsg,
+            htmlContent
+          };
+        });
+
+        // Cambiar a Paso 2
+        document.getElementById('step-1-view').classList.add('hidden');
+        document.getElementById('step-2-view').classList.remove('hidden');
+
+        const badge1 = document.getElementById('step-badge-1');
+        const badge2 = document.getElementById('step-badge-2');
+        badge1.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-christmas-cream/75 transition-all';
+        badge2.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-christmas-gold text-forest-dark shadow-sm transition-all';
+
+        renderResultsList();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('¡Sorteo realizado en total secreto! 🎅✨', 'success');
+      });
+
+      // --- Volver a Paso 1 (Nuevo sorteo) ---
+      document.getElementById('reset-draw-btn').addEventListener('click', () => {
+        state.assignments = [];
+        state.filter = 'all';
+        state.searchQuery = '';
+        document.getElementById('search-participant-input').value = '';
+
+        document.getElementById('step-2-view').classList.add('hidden');
+        document.getElementById('step-1-view').classList.remove('hidden');
+
+        const badge1 = document.getElementById('step-badge-1');
+        const badge2 = document.getElementById('step-badge-2');
+        badge1.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-christmas-gold text-forest-dark shadow-sm transition-all';
+        badge2.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-christmas-cream/75 transition-all';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // --- Descargar todos los sobres en .ZIP ---
+      document.getElementById('download-all-zip-btn').addEventListener('click', downloadAllAsZip);
+
+      // --- Buscador y Filtros en Paso 2 ---
+      document.getElementById('search-participant-input').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderResultsList();
+      });
+
+      document.querySelectorAll('.filter-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          document.querySelectorAll('.filter-tab-btn').forEach(b => {
+            b.className = 'filter-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-forest/75 hover:text-forest transition';
+          });
+          btn.className = 'filter-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-forest text-white transition';
+          renderResultsList();
+        });
+      });
+
+      // --- Modal de Vista Previa del Sobre de Ejemplo ---
+      const sampleModal = document.getElementById('sample-modal');
+      const sampleHoldBtn = document.getElementById('sample-hold-btn');
+      const sampleHoldProgress = document.getElementById('sample-hold-progress');
+      let sampleAnim = null;
+      let sampleStart = 0;
+
+      function resetSampleModal() {
+        cancelAnimationFrame(sampleAnim);
+        sampleHoldProgress.style.width = '0%';
+        document.getElementById('sample-sealed-box').classList.remove('hidden');
+        document.getElementById('sample-revealed-box').classList.add('hidden');
+      }
+
+      document.getElementById('preview-sample-btn').addEventListener('click', () => {
+        resetSampleModal();
+        sampleModal.classList.remove('hidden');
+      });
+
+      document.getElementById('close-sample-modal-btn').addEventListener('click', () => {
+        resetSampleModal();
+        sampleModal.classList.add('hidden');
+      });
+
+      document.getElementById('sample-reset-btn').addEventListener('click', resetSampleModal);
+
+      function stepSampleHold() {
+        const pct = Math.min(100, ((Date.now() - sampleStart) / 1600) * 100);
+        sampleHoldProgress.style.width = `${pct}%`;
+        if (pct >= 100) {
+          document.getElementById('sample-sealed-box').classList.add('hidden');
+          document.getElementById('sample-revealed-box').classList.remove('hidden');
+        } else {
+          sampleAnim = requestAnimationFrame(stepSampleHold);
+        }
+      }
+
+      sampleHoldBtn.addEventListener('mousedown', e => {
+        e.preventDefault();
+        sampleStart = Date.now();
+        sampleAnim = requestAnimationFrame(stepSampleHold);
+      });
+      sampleHoldBtn.addEventListener(
+        'touchstart',
+        e => {
+          e.preventDefault();
+          sampleStart = Date.now();
+          sampleAnim = requestAnimationFrame(stepSampleHold);
+        },
+        { passive: false }
+      );
+      window.addEventListener('mouseup', () => {
+        cancelAnimationFrame(sampleAnim);
+        sampleHoldProgress.style.width = '0%';
+      });
+      window.addEventListener('touchend', () => {
+        cancelAnimationFrame(sampleAnim);
+        sampleHoldProgress.style.width = '0%';
+      });
+    });
+  </script>
+</body>
+</html>
